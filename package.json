@@ -1,0 +1,103 @@
+{
+  "name": "sinovex-ai",
+  "displayName": "sinovex-coding-agent",
+  "description": "AI-powered coding agent for VS Code and Antigravity that can analyze, edit, and improve code.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sinovex-sidebar-container",
+          "title": "Sinovex AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "sinovex-sidebar-container": [
+        {
+          "type": "webview",
+          "id": "sinovex-ai.chat-view",
+          "name": "Sinovex Agent"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sinovex-ai.explainSelectedCode",
+        "title": "Sinovex AI: Explain Selected Code"
+      },
+      {
+        "command": "sinovex-ai.improveSelectedCode",
+        "title": "Sinovex AI: Improve Selected Code"
+      },
+      {
+        "command": "sinovex-ai.generateCommitMessage",
+        "title": "Sinovex AI: Generate Commit Message"
+      },
+      {
+        "command": "sinovex-ai.setApiKey",
+        "title": "Sinovex AI: Set Gemini API Key"
+      }
+    ],
+    "configuration": {
+      "title": "Sinovex AI",
+      "properties": {
+        "sinovex-ai.geminiModel": {
+          "type": "string",
+          "default": "gemini-1.5-flash",
+          "enum": [
+            "gemini-1.5-flash",
+            "gemini-1.5-pro",
+            "gemini-2.0-flash-exp",
+            "gemini-2.5-flash",
+            "gemini-2.5-pro"
+          ],
+          "description": "Select the Gemini model to use for the coding agent."
+        },
+        "sinovex-ai.autoApproveReadOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically approve read-only operations like listing directories and reading files without prompting the user."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1"
+  }
+}
